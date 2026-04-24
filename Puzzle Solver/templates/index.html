@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Puzzle Solver Suite</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Puzzle Solver Suite</h1>
+        <form method="POST">
+            <select name="type">
+                <option value="nqueen">N-Queen</option>
+            </select>
+            <input type="number" name="size" placeholder="Enter board size" required>
+            <button type="submit">Solve</button>
+        </form>
+
+        {% if result %}
+        <h2>Solutions</h2>
+        <pre>{{ result }}</pre>
+        {% endif %}
+    </div>
+</body>
+</html>
